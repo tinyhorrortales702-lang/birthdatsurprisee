@@ -9,6 +9,8 @@ let changing = false;
 let countdownTimer = null;
 let countdownFinished = false;
 let audioFinished = false;
+let collectedBubbles = 0;
+let wheelSpinning = false;
 
 const songs = {
   dream: 'dreamylove.m4a',
@@ -98,8 +100,7 @@ function memoryGallery() {
 
 function ourPictureFrame() {
   return `<div class="our-picture-wrap">
-    <img
-      class="memory our-picture"
+    <img class="memory our-picture"
       src="${ourPicture}"
       alt="Our picture"
       onclick="this.classList.toggle('clear')"
@@ -111,8 +112,7 @@ function ourPictureFrame() {
 function giftMarkup() {
   const rewards = {
     15: ['👑✨', 'A Royal Surprise!', 'You deserve a crown of happiness!'],
-    16: ['🧸🌹', 'A Teddy for Lihaww!', 'Sending a little teddy and lots of flowers!'],
-    20: ['🎂🎈', 'Birthday Celebration!', 'Let the balloons and birthday magic begin!']
+    16: ['🧸🌹', 'A Teddy for Lihaww!', 'Sending a little teddy and lots of flowers!']
   };
 
   const reward = rewards[current];
@@ -123,9 +123,92 @@ function giftMarkup() {
       <div class="gift-lid"></div>
       <div class="gift-base"></div>
     </div>
-    <p id="giftMessage" class="message">
-      Tap the gift to discover your surprise.
-    </p>`;
+    <p id="giftMessage" class="message">Tap the gift to discover your surprise.</p>`;
+}
+
+function mysteryBoxes() {
+  return `
+    <div style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin:25px 0">
+      <button onclick="openMystery(0)" style="font-size:35px;padding:18px">🎁</button>
+      <button onclick="openMystery(1)" style="font-size:35px;padding:18px">🎀</button>
+      <button onclick="openMystery(2)" style="font-size:35px;padding:18px">💝</button>
+    </div>
+    <p id="gameMessage" class="message">Choose one mystery gift!</p>`;
+}
+
+function shootingStarGame() {
+  return `
+    <div style="text-align:center;margin:25px">
+      <button id="shootingStar" onclick="revealStarWish()"
+        style="font-size:65px;background:transparent;border:0;cursor:pointer">
+        🌠
+      </button>
+    </div>
+    <p id="gameMessage" class="message">Tap the shooting star to make a wish!</p>`;
+}
+
+function wheelGame() {
+  return `
+    <div style="display:flex;justify-content:center;margin:25px auto">
+      <div id="wheel" style="
+        width:210px;height:210px;border-radius:50%;
+        border:7px solid #e9c77a;
+        background:conic-gradient(#9c62ff 0deg 90deg,#ff72bd 90deg 180deg,#292044 180deg 270deg,#e9c77a 270deg 360deg);
+        display:flex;align-items:center;justify-content:center;
+        font-size:40px;box-shadow:0 0 25px #b76bff;
+        transition:transform 4s cubic-bezier(.12,.75,.18,1)">
+        🎁
+      </div>
+    </div>
+    <button id="spinButton" onclick="spinWheel()">SPIN THE WHEEL 🎡</button>
+    <p id="gameMessage" class="message">Let's see what surprise is waiting!</p>`;
+}
+
+function gardenGame() {
+  return `
+    <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:25px">
+      <button onclick="gardenSurprise(0)" style="font-size:42px">🌷</button>
+      <button onclick="gardenSurprise(1)" style="font-size:42px">🦋</button>
+      <button onclick="gardenSurprise(2)" style="font-size:42px">🌻</button>
+      <button onclick="gardenSurprise(3)" style="font-size:42px">🌹</button>
+    </div>
+    <p id="gameMessage" class="message">Tap a flower or butterfly to discover a garden wish.</p>`;
+}
+
+function bubbleGame() {
+  collectedBubbles = 0;
+
+  const bubbles = ['💗','💜','🌸','⭐','🦋','🎀','🌷','✨'];
+
+  return `
+    <div id="bubbleArea" style="
+      display:flex;justify-content:center;align-items:center;
+      flex-wrap:wrap;gap:14px;min-height:180px;margin:20px 0">
+      ${bubbles.map((b,i)=>`
+        <button class="birthday-bubble"
+          onclick="popOneBubble(this,${i})"
+          style="
+            width:65px;height:65px;border-radius:50%;
+            border:2px solid #e9c77a;
+            background:radial-gradient(circle at 30% 25%,#fff,#ff72bd 45%,#7c3aed);
+            box-shadow:0 0 18px #d66bff;
+            font-size:27px;cursor:pointer;
+            transition:transform .25s,opacity .25s">
+          ${b}
+        </button>
+      `).join('')}
+    </div>
+    <p id="gameMessage" class="message">Popped: 0 / 8 🫧</p>`;
+}
+
+function capsuleGame() {
+  return `
+    <div style="text-align:center;margin:25px">
+      <button onclick="openCapsule()" style="font-size:75px;background:transparent;border:0">
+        ⏳
+      </button>
+    </div>
+    <p id="gameMessage" class="message">Tap the time capsule to open your future message.</p>`;
 }
 
 function specialContent(index) {
@@ -140,7 +223,7 @@ function specialContent(index) {
   if (index === 12) return memoryGallery();
   if (index === 18) return ourPictureFrame();
 
-  if ([15,16,20].includes(index)) return giftMarkup();
+  if ([15,16].includes(index)) return giftMarkup();
 
   if (index === 13) return `<button onclick="catchHearts()">Catch the hearts 💗</button>
     <p id="gameMessage" class="message">Collected: 0 / 5</p>
@@ -153,14 +236,18 @@ function specialContent(index) {
   if (index === 19) return `<button onclick="findStar()">Search for the star ✨</button>
     <p id="gameMessage" class="message"></p>`;
 
-  if (index === 22) return `<button onclick="checkPuzzle()">Reveal answer</button>
+  if (index === 20) return mysteryBoxes();
+  if (index === 21) return shootingStarGame();
+
+  if (index === 22) return `
+    <input id="puzzleAnswer" placeholder="Your answer..." />
+    <button onclick="checkPuzzle()">Check answer 🧩</button>
     <p id="gameMessage" class="message"></p>`;
 
-  if (index === 24) return `<button onclick="spinWheel()">Spin the wheel</button>
-    <p id="gameMessage" class="message"></p>`;
-
-  if (index === 26) return `<button onclick="popBubbles()">Pop bubbles 🫧</button>
-    <p id="gameMessage" class="message"></p>`;
+  if (index === 24) return wheelGame();
+  if (index === 25) return gardenGame();
+  if (index === 26) return bubbleGame();
+  if (index === 27) return capsuleGame();
 
   if (index === 28) return `<div id="finalTimer" class="visual">✨</div>`;
 
@@ -217,8 +304,7 @@ function changePage(next) {
 function openGift() {
   const rewards = {
     15: ['👑✨', 'A Royal Surprise!', 'You deserve a crown of happiness!'],
-    16: ['🧸🌹', 'A Teddy for Lihaww!', 'Sending a little teddy and lots of flowers!'],
-    20: ['🎂🎈', 'Birthday Celebration!', 'Let the balloons and birthday magic begin!']
+    16: ['🧸🌹', 'A Teddy for Lihaww!', 'Sending a little teddy and lots of flowers!']
   };
 
   const reward = rewards[current];
@@ -233,6 +319,36 @@ function openGift() {
     `<h2>${reward[1]}</h2>${reward[2]} 💜`;
 
   burstConfetti(65);
+}
+
+function openMystery(choice) {
+  const rewards = [
+    ['🌹', 'A beautiful rose for Lihaww! May your days bloom with happiness.'],
+    ['👑', 'A little crown! Keep shining and reaching for your dreams.'],
+    ['💎', 'A sparkling wish! May your future be full of wonderful moments.']
+  ];
+
+  const reward = rewards[choice];
+
+  $('gameMessage').innerHTML =
+    `<h2>${reward[0]} Surprise unlocked!</h2>${reward[1]}`;
+
+  burstConfetti(35);
+}
+
+function revealStarWish() {
+  const star = $('shootingStar');
+
+  if (star.dataset.opened) return;
+
+  star.dataset.opened = 'yes';
+  star.style.transform = 'scale(1.6) rotate(25deg)';
+  star.style.filter = 'drop-shadow(0 0 20px gold)';
+
+  $('gameMessage').innerHTML =
+    '🌠 Your wish is unlocked! May your dreams come closer, one beautiful step at a time. 💜';
+
+  burstConfetti(30);
 }
 
 function checkAnswer() {
@@ -259,22 +375,111 @@ function findStar() {
 }
 
 function checkPuzzle() {
-  $('gameMessage').textContent = 'The answer is M! 🧩';
+  const answer = $('puzzleAnswer').value.trim().toLowerCase();
+
+  $('gameMessage').textContent =
+    answer === 'm'
+      ? 'Correct! 🎉 The answer is M. Brilliant!'
+      : 'Not quite! Hint: It is a letter of the alphabet. Try again!';
+
+  if (answer === 'm') burstConfetti(30);
 }
 
 function spinWheel() {
-  $('gameMessage').textContent =
-    ['🌹 A rose','🎁 A gift','💗 A heart','✨ A wish']
-      [Math.floor(Math.random()*4)];
+  if (wheelSpinning) return;
+
+  const wheel = $('wheel');
+  const button = $('spinButton');
+
+  if (!wheel || !button) return;
+
+  wheelSpinning = true;
+  button.disabled = true;
+  button.textContent = 'SPINNING... 🎡';
+
+  const rewards = [
+    '🌹 A beautiful rose for Lihaww!',
+    '🎁 A mystery gift just for you!',
+    '💗 A pocket full of happiness!',
+    '✨ A magical wish for your future!',
+    '👑 A royal crown of happiness!',
+    '🦋 A year full of beautiful new beginnings!'
+  ];
+
+  const selected = Math.floor(Math.random() * rewards.length);
+  const rotation = 1800 + Math.random() * 900;
+
+  wheel.style.transform = `rotate(${rotation}deg)`;
+
+  setTimeout(() => {
+    $('gameMessage').innerHTML =
+      `<h2>🎉 Your wheel surprise!</h2>${rewards[selected]}`;
+
+    button.disabled = false;
+    button.textContent = 'SPIN AGAIN 🎡';
+    wheelSpinning = false;
+
+    burstConfetti(45);
+  }, 4200);
 }
 
-function popBubbles() {
-  $('gameMessage').textContent = 'Pop! Pop! Pop! 🫧✨';
-  burstConfetti(20);
+function gardenSurprise(index) {
+  const wishes = [
+    '🌷 May your days bloom with happiness!',
+    '🦋 May new opportunities find their way to you!',
+    '🌻 May sunshine follow you wherever you go!',
+    '🌹 May your life be filled with beautiful memories!'
+  ];
+
+  $('gameMessage').textContent = wishes[index];
+  burstConfetti(15);
+}
+
+function popOneBubble(bubble, index) {
+  if (bubble.dataset.popped) return;
+
+  bubble.dataset.popped = 'yes';
+  bubble.style.transform = 'scale(1.8)';
+  bubble.style.opacity = '0';
+  bubble.style.pointerEvents = 'none';
+
+  setTimeout(() => bubble.remove(), 250);
+
+  collectedBubbles++;
+
+  $('gameMessage').textContent =
+    `Popped: ${collectedBubbles} / 8 🫧`;
+
+  burstConfetti(8);
+
+  if (collectedBubbles >= 8) {
+    $('gameMessage').innerHTML =
+      '<h2>🎉 All bubbles popped!</h2>Every bubble had a little wish for you, Lihaww! 💗';
+
+    burstConfetti(50);
+  }
+}
+
+function openCapsule() {
+  const message = $('gameMessage');
+
+  if (message.dataset.opened) return;
+
+  message.dataset.opened = 'yes';
+  message.innerHTML = `
+    <h2>💌 A Message to Future Talihaa</h2>
+    Dear future Talihaa, keep believing in yourself.
+    I hope you have achieved many of your dreams.
+    May Allah keep you happy, peaceful and successful.
+    Never stop learning and shining. 💜`;
+
+  burstConfetti(35);
 }
 
 function burstConfetti(amount=50) {
   const layer = $('effects');
+  if (!layer) return;
+
   const colors = ['#ff72bd','#9c62ff','#e9c77a','#fff3fb','#52d6ff'];
 
   for (let i=0;i<amount;i++) {
