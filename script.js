@@ -1,5 +1,6 @@
 
 const $ = id => document.getElementById(id);
+
 const app = $('app');
 const page = $('page');
 const music = $('music');
@@ -11,6 +12,8 @@ let countdownFinished = false;
 let audioFinished = false;
 let collectedBubbles = 0;
 let wheelSpinning = false;
+let grandGiftOpened = false;
+let finalePlayed = false;
 
 const songs = {
   dream: 'dreamylove.m4a',
@@ -23,36 +26,68 @@ const songs = {
 
 const pages = [
 ['A LITTLE BEGINNING','Welcome, Lihaww 💜','A little world, made just for you.','Jaawwn, welcome to your own magical world. Every little surprise here has been arranged with care. From Arhuu, for Lihaww. 🌙','🌙','dream'],
+
 ['THE SPECIAL MOMENT','10 Seconds to Midnight','Your special moment is almost here.','Get ready, Talihaa. When the countdown ends, your birthday celebration begins!','⏳','countdown'],
-['A SKY FULL OF WISHES','A Wish for You','May your days always be filled with light.','May every new morning bring you happiness, peace and beautiful opportunities. May your dreams find their way to you. ✨','🌌','dream'],
-['THE FLOWER GARDEN','A Garden of Happiness','Every flower carries a little wish.','May your life bloom with kindness, laughter, courage and beautiful memories. 🌸','🌷','dream'],
-['A LETTER FROM THE SKY','A Flying Wish','A little message is on its way.','Lihaww, may you always find reasons to smile, even on ordinary days. You deserve days filled with goodness. 🕊️','🕊️','dream'],
-['BUTTERFLY WORLD','Beautiful New Beginnings','Every new chapter can be wonderful.','May this year bring new experiences, new discoveries and many lovely moments. 🦋','🦋','dream'],
-['RAINY MAGIC','After Every Rain','May every cloudy day find its sunshine.','May difficult days pass gently and may brighter days always follow. You have so many beautiful chapters ahead. ☔','🌧️','piano'],
-['SUNSHINE ROOM','A Little Sunshine','A bright wish for your new year.','May your mornings be peaceful, your afternoons productive and your evenings full of laughter. ☀️','☀️','piano'],
-['HEART CONSTELLATION','A Sky of Kindness','A thousand little stars for you.','May kindness surround you and may you always have people who appreciate your good heart. 💗','💗','piano'],
-['THE WISHING WELL','Make a Little Wish','Tap the well to reveal your wish.','May one of your most beautiful dreams come closer this year. Make a wish and keep believing in your future.','⛲','piano'],
-['THE MUSIC ROOM','A Song for This Day','Some moments deserve their own melody.','Let this little music room remind you that ordinary days can become special memories too. 🎶','🎵','cute'],
-['THE MAGIC BOOK','A New Chapter','Your next chapter is waiting.','This new year is another page in your story. Fill it with learning, courage, laughter and unforgettable experiences. 📖','📚','cute'],
-['MEMORY ALBUM','A Little Memory','Tap each picture to see it clearly.','Some conversations become little memories worth keeping. These pages are a collection of moments. 💌','📸','cute'],
-['THE HEART CATCHER','Catch the Hearts','Tap the floating hearts to collect them!','Collect five hearts to unlock a little message.','💗','cute'],
+
+['A SKY FULL OF WISHES','A Wish for You','May your days always be filled with light.','May every new morning bring you happiness, peace and beautiful opportunities. May your dreams find their way to you. May you always find strength when life becomes difficult and reasons to smile on ordinary days. ✨','🌌','dream'],
+
+['THE FLOWER GARDEN','A Garden of Happiness','Every flower carries a little wish.','May your life bloom with kindness, laughter, courage and beautiful memories. May every season bring something lovely into your life. May your path be decorated with flowers of happiness, peace and success. 🌸','🌷','dream'],
+
+['A LETTER FROM THE SKY','A Flying Wish','A little message is on its way.','Lihaww, may you always find reasons to smile, even on ordinary days. May your heart stay hopeful and your mind stay peaceful. You deserve days filled with goodness, opportunities and countless beautiful moments. 🕊️','🕊️','dream'],
+
+['BUTTERFLY WORLD','Beautiful New Beginnings','Every new chapter can be wonderful.','May this year bring new experiences, new discoveries and many lovely moments. Just like a butterfly, may every new chapter bring growth, colour and wonderful changes into your life. 🦋','🦋','dream'],
+
+['RAINY MAGIC','After Every Rain','May every cloudy day find its sunshine.','May difficult days pass gently and may brighter days always follow. When the sky becomes cloudy, remember that sunshine has its own way of returning. May every challenge teach you something beautiful. ☔','🌧️','piano'],
+
+['SUNSHINE ROOM','A Little Sunshine','A bright wish for your new year.','May your mornings be peaceful, your afternoons productive and your evenings full of laughter. May every sunrise bring fresh hope and every sunset leave you with beautiful memories. ☀️','☀️','piano'],
+
+['HEART CONSTELLATION','A Sky of Kindness','A thousand little stars for you.','May kindness surround you and may you always have people who appreciate your good heart. May you never run out of reasons to be grateful, hopeful and happy. 💗','💗','piano'],
+
+['THE WISHING WELL','Make a Little Wish','Tap the well to reveal your wish.','May one of your most beautiful dreams come closer this year. Make a wish and keep believing in your future. May your efforts bring good results and your patience bring wonderful rewards. 🌟','⛲','piano'],
+
+['THE MUSIC ROOM','A Song for This Day','Some moments deserve their own melody.','Let this little music room remind you that ordinary days can become special memories too. May your life always have a beautiful melody of happiness, laughter and peace. 🎶','🎵','cute'],
+
+['THE MAGIC BOOK','A New Chapter','Your next chapter is waiting.','This new year is another page in your story. Fill it with learning, courage, laughter and unforgettable experiences. May every chapter bring wisdom, confidence and something wonderful to remember. 📖','📚','cute'],
+
+['MEMORY ALBUM','A Little Memory','Tap each picture to see it clearly.','Some conversations become little memories worth keeping. These pages are a collection of moments. Every picture holds a little piece of a story, and every memory deserves a special place. 💌','📸','cute'],
+
+['THE HEART CATCHER','Catch the Hearts','Tap the button to collect five hearts!','Collect five hearts to unlock a little message. Each heart carries a wish for happiness, peace, success, laughter and countless beautiful memories. 💗','💗','cute'],
+
 ['STAR RIDDLE','A Little Brain Teaser','What has many keys but cannot open a door?','Think carefully! The answer is a piano. 🎹','⭐','cute'],
-['THE GIFT ROOM','A Gift for Lihaww','Tap the gift to open it.','A little surprise, wrapped with care.','🎁','romantic'],
-['THE TREASURE CHEST','Hidden Treasure','The treasure is waiting inside.','Open the chest and discover your surprise.','🗝️','romantic'],
-['A PERSONAL NOTE','A Note from Arhuu','A few words, just for this occasion.','Lihaww, I hope this birthday brings you countless reasons to smile. Thank you for being a memorable part of so many moments. May your journey ahead be wonderful. 💜','💌','letter'],
-['A GARDEN OF DUAS','Beautiful Prayers','A few heartfelt duas for your new year.','May Allah bless you with happiness, good health, success, peace, wisdom and ease in every good thing you pursue. Ameen. 🤲','🌹','letter'],
-['THE PHOTO FRAME','Our Picture','A special memory deserves a special frame.','Tap the picture to reveal it clearly. A little memory to keep. 💗','🖼️','letter'],
-['TREASURE HUNT','Find the Hidden Star','There is a hidden star somewhere below.','Tap the star when you find it to unlock the next surprise.','🔍','letter'],
-['PICK A SURPRISE','Choose Your Mystery','Pick one mystery box.','Every choice has a different little surprise.','🎁','dream'],
-['SHOOTING STAR','Make a Wish','A shooting star is passing by.','May your hopes grow and your efforts lead you towards beautiful achievements. 🌠','🌠','dream'],
-['THE PUZZLE ROOM','A Tiny Puzzle','What comes once in a minute, twice in a moment, but never in a thousand years?','The letter M! Well done if you figured it out. 🧩','🧩','dream'],
-['POETRY GARDEN','A Few Lines for You','Some feelings are best shared through poetry.','Lafzon mein chhupi ek dua tumhare naam,\nHar subah laaye khushiyon ka paighaam.\nMuskurahat tumhari yunhi roshan rahe,\nHar naya din tumhare liye khaas rahe. 💜\n\nSitaaron se saja ho tumhara jahaan,\nHar khwaab ko milay ek naya aasmaan.\nKhushiyon ke phool tumhare raaste mein khilein,\nAur har dua ke khoobsurat jawab milein. 🌸','✍️','letter'],
-['THE SURPRISE WHEEL','Spin Your Luck','Tap the wheel to reveal a surprise.','A little random happiness, just for today.','🎡','cute'],
-['MAGICAL GARDEN','A Place of Wonder','Take a little walk through this magical garden.','May your life always have room for wonder, curiosity and beautiful discoveries. 🌺','🌺','cute'],
-['BUBBLE WORLD','Pop the Bubbles','Tap the bubbles as they appear.','Every little pop brings a little sparkle.','🫧','cute'],
-['TIME CAPSULE','A Message for Your Future','A wish to open in the years ahead.','Dear future Talihaa, I hope you are proud of how far you have come. Keep learning, keep growing and keep smiling. 💌','⌛','letter'],
-['THE FINAL COUNTDOWN','One Last Surprise','The grand celebration is almost here.','Lihaww, get ready for your final birthday surprise!','🎂','letter'],
-['HAPPY BIRTHDAY TALIHAAA!','Happy Birthday, Talihaa!','From Arhuu, for Lihaww. 💜','Happy Birthday, My Princess! Jaawwn, Shota Don, may your new year be filled with peace, happiness, success and beautiful memories. Keep smiling and keep shining! 🎉🎂💗','🎂','letter']
+
+['THE GIFT ROOM','A Gift for Lihaww','Tap the gift to open it.','A little surprise, wrapped with care. May happiness always find its way to you, and may your days be filled with lovely surprises. 🎁','🎁','romantic'],
+
+['THE TREASURE CHEST','Hidden Treasure','The treasure is waiting inside.','Open the chest and discover your surprise. May you discover beautiful opportunities, unforgettable memories and treasures that cannot be measured in gold. 🗝️','🗝️','romantic'],
+
+['A PERSONAL NOTE','A Note from Arhuu','A few words, just for this occasion.','Lihaww, I hope this birthday brings you countless reasons to smile. Thank you for being a memorable part of so many moments. May your journey ahead be wonderful. May you always find happiness in little things and strength in every new beginning. 💜','💌','letter'],
+
+['A GARDEN OF DUAS','Beautiful Prayers','A few heartfelt duas for your new year.','May Allah bless you with happiness, good health, success, peace, wisdom and ease in every good thing you pursue. May Allah protect you from difficulties, guide you towards what is best, fulfil your beautiful wishes and grant you a future full of blessings. Ameen. 🤲','🌹','letter'],
+
+['THE PHOTO FRAME','Our Picture','A special memory deserves a special frame.','Tap the picture to reveal it clearly. A little memory to keep. Some moments become precious because of the memories attached to them. 💗','🖼️','letter'],
+
+['MAGICAL ANIMAL KINGDOM','A Little World of Wonders','A magical kingdom filled with lovely creatures.','May your world always have the innocence of little animals, the colours of flowers and the magic of new discoveries. May you find beauty in the smallest things and happiness in unexpected places. 🦊🦋🌸','🦊','dream'],
+
+['TREASURE HUNT','Find the Hidden Star','There is a hidden star waiting for you.','Search carefully and tap the star when you find it. May you always discover new reasons to smile and new opportunities to shine. ⭐','🔍','letter'],
+
+['PICK A SURPRISE','Choose Your Mystery','Pick one mystery box.','Every choice has a different little surprise. Choose your favourite and discover a new wish made especially for this birthday celebration. 🎁','🎁','dream'],
+
+['SHOOTING STAR','Make a Wish','A shooting star is passing by.','May your hopes grow and your efforts lead you towards beautiful achievements. May every dream that is good for you find its way into your life. 🌠','🌠','dream'],
+
+['THE PUZZLE ROOM','A Tiny Puzzle','What comes once in a minute, twice in a moment, but never in a thousand years?','The letter M! Well done if you figured it out. May your curiosity always stay alive and may you keep learning something new every day. 🧩','🧩','dream'],
+
+['POETRY GARDEN','A Few Lines for You','Some wishes are best shared through poetry.','Lafzon mein chhupi ek dua tumhare naam,\nHar subah laaye khushiyon ka paighaam.\nMuskurahat tumhari yunhi roshan rahe,\nHar naya din tumhare liye khaas rahe. 💜\n\nSitaaron se saja ho tumhara jahaan,\nHar khwaab ko milay ek naya aasmaan.\nKhushiyon ke phool tumhare raaste mein khilein,\nAur har dua ke khoobsurat jawab milein. 🌸\n\nHar mod par aasani tumhara saath de,\nHar nayi subah ek nayi umeed de.\nZindagi ke safar mein khushiyan milti rahein,\nAur tumhari duniya hamesha roshan rahe. ✨','✍️','letter'],
+
+['THE SURPRISE WHEEL','Spin Your Luck','Tap the wheel to reveal a surprise.','A little random happiness, just for today. Spin the wheel and see which special wish is waiting for you. 🎡','🎡','cute'],
+
+['MAGICAL GARDEN','A Place of Wonder','Take a little walk through this magical garden.','May your life always have room for wonder, curiosity and beautiful discoveries. May every flower remind you that beautiful things take time to grow. 🌺','🌺','cute'],
+
+['BUBBLE WORLD','Pop the Bubbles','Tap all eight bubbles as they appear.','Every little pop brings a little sparkle. Each bubble carries a tiny birthday wish for you. 🫧','🫧','cute'],
+
+['TIME CAPSULE','A Message for Your Future','A wish to open in the years ahead.','Dear future Talihaa, I hope you are proud of how far you have come. Keep learning, keep growing and keep smiling. May Allah bless every step of your journey. 💌','⌛','letter'],
+
+['THE GRAND GIFT','One Last Gift Before the Finale','Something special is waiting inside.','Lihaww, this is your final gift before the birthday celebration. Tap the big gift box and let the magic begin! 🎁','🎁','romantic'],
+
+['HAPPY BIRTHDAY TALIHAAA!','Happy Birthday, Talihaa!','Your special day deserves a magical celebration.','Happy Birthday, Talihaa! Jaawwn, Shota Don, may Allah bless you with happiness, peace, good health, success and countless beautiful memories. May every new day bring you closer to your dreams. Keep smiling, keep shining and never stop believing in the beautiful things waiting ahead. Ameen. 🎉🎂💗','🎂','letter']
 ];
 
 const chatMemories = [
@@ -65,20 +100,246 @@ const chatMemories = [
 
 const ourPicture = 'chat6.png.jpeg';
 
+/* FALLING DECORATIONS: CSS IS CREATED HERE */
+
+function startFallingDecorations() {
+  if ($('fallingStyle')) return;
+
+  const style = document.createElement('style');
+  style.id = 'fallingStyle';
+
+  style.textContent = `
+    #fallingDecorations {
+      position:fixed;
+      inset:0;
+      overflow:hidden;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    #fallingDecorations .falling-item {
+      position:absolute;
+      top:-12vh;
+      left:0;
+      opacity:.55;
+      user-select:none;
+      pointer-events:none;
+      animation: birthdayFall linear forwards;
+      filter:drop-shadow(0 0 5px rgba(255,190,230,.5));
+      will-change:transform;
+    }
+
+    @keyframes birthdayFall {
+      0% {
+        transform:translate3d(0,-10vh,0) rotate(0deg);
+      }
+      50% {
+        transform:translate3d(var(--drift),50vh,0) rotate(180deg);
+      }
+      100% {
+        transform:translate3d(calc(var(--drift) * -1),115vh,0) rotate(360deg);
+      }
+    }
+
+    #app,#intro {
+      position:relative;
+      z-index:1;
+    }
+
+    #effects {
+      position:fixed;
+      inset:0;
+      overflow:hidden;
+      pointer-events:none;
+      z-index:5;
+    }
+
+    .animal-kingdom {
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:18px;
+      margin:25px auto;
+    }
+
+    .animal-card {
+      font-size:48px;
+      padding:16px;
+      border:1px solid #e9c77a;
+      border-radius:18px;
+      background:rgba(130,75,170,.2);
+      animation:animalFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes animalFloat {
+      0%,100% { transform:translateY(0); }
+      50% { transform:translateY(-12px); }
+    }
+
+    .animal-wish {
+      margin:15px auto;
+      max-width:500px;
+    }
+
+    .grand-gift {
+      margin:35px auto;
+      width:170px;
+      height:145px;
+      position:relative;
+      cursor:pointer;
+      animation:giftBounce 2s ease-in-out infinite;
+    }
+
+    .grand-gift .gift-base {
+      position:absolute;
+      bottom:0;
+      left:10px;
+      width:150px;
+      height:95px;
+      border-radius:8px;
+      background:linear-gradient(135deg,#9c62ff,#ff72bd);
+      border:3px solid #e9c77a;
+    }
+
+    .grand-gift .gift-ribbon {
+      position:absolute;
+      left:72px;
+      bottom:0;
+      width:25px;
+      height:95px;
+      background:#e9c77a;
+      z-index:2;
+    }
+
+    .grand-gift .gift-lid {
+      position:absolute;
+      left:0;
+      top:35px;
+      width:170px;
+      height:28px;
+      border-radius:8px;
+      background:linear-gradient(90deg,#e9c77a,#fff0b5);
+      border:2px solid #fff0b5;
+      z-index:3;
+      transition:transform .8s;
+    }
+
+    .grand-gift .gift-surprise {
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:35px;
+      font-size:58px;
+      text-align:center;
+      opacity:0;
+      transform:translateY(35px);
+      transition:all .8s;
+      z-index:1;
+    }
+
+    .grand-gift.open {
+      animation:none;
+    }
+
+    .grand-gift.open .gift-lid {
+      transform:translateY(-85px) rotate(-20deg);
+    }
+
+    .grand-gift.open .gift-surprise {
+      opacity:1;
+      transform:translateY(-65px);
+    }
+
+    @keyframes giftBounce {
+      0%,100% { transform:translateY(0); }
+      50% { transform:translateY(-10px); }
+    }
+
+    .final-cake {
+      font-size:100px;
+      animation:cakeBounce 2s ease-in-out infinite;
+      text-align:center;
+    }
+
+    @keyframes cakeBounce {
+      0%,100% { transform:translateY(0) scale(1); }
+      50% { transform:translateY(-12px) scale(1.05); }
+    }
+
+    .final-title {
+      animation:finalGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes finalGlow {
+      from { text-shadow:0 0 8px #ff72bd; }
+      to { text-shadow:0 0 25px #e9c77a,0 0 35px #9c62ff; }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      #fallingDecorations .falling-item {
+        animation-duration:20s !important;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  const layer = document.createElement('div');
+  layer.id = 'fallingDecorations';
+  layer.setAttribute('aria-hidden','true');
+  document.body.appendChild(layer);
+
+  const decorations = [
+    '🧸','🌹','🌸','⭐','✨','🦋','💗','🌷','🌼','🎀'
+  ];
+
+  function dropDecoration() {
+    if (!document.getElementById('fallingDecorations')) return;
+
+    const item = document.createElement('span');
+    item.className = 'falling-item';
+    item.textContent = decorations[
+      Math.floor(Math.random()*decorations.length)
+    ];
+
+    item.style.left = Math.random()*100+'vw';
+    item.style.fontSize = (17+Math.random()*19)+'px';
+    item.style.animationDuration = (8+Math.random()*8)+'s';
+    item.style.setProperty('--drift',(Math.random()*100-50)+'px');
+
+    layer.appendChild(item);
+
+    setTimeout(() => item.remove(),17000);
+  }
+
+  for (let i=0;i<12;i++) {
+    setTimeout(dropDecoration,i*300);
+  }
+
+  setInterval(dropDecoration,750);
+}
+
+/* MUSIC */
+
 function setSong(key) {
   if (key === 'countdown') return;
 
   const src = songs[key];
+  if (!src) return;
 
-  if (!src || music.getAttribute('src') === src) return;
+  if (music.getAttribute('src') === src) return;
 
   music.pause();
+  music.onended = null;
+  music.onerror = null;
   music.src = src;
   music.volume = 0.22;
   music.play().catch(() => {});
 }
 
-function textBlock(text, cls='message') {
+/* MEMORIES */
+
+function textBlock(text,cls='message') {
   return `<div class="${cls} animated-text">${text.replace(/\n/g,'<br>')}</div>`;
 }
 
@@ -109,10 +370,12 @@ function ourPictureFrame() {
   </div>`;
 }
 
+/* GAMES AND SURPRISES */
+
 function giftMarkup() {
   const rewards = {
-    15: ['👑✨', 'A Royal Surprise!', 'You deserve a crown of happiness!'],
-    16: ['🧸🌹', 'A Teddy for Lihaww!', 'Sending a little teddy and lots of flowers!']
+    15:['👑✨','A Royal Surprise!','You deserve a crown of happiness!'],
+    16:['🧸🌹','A Teddy for Lihaww!','Sending a little teddy and lots of flowers!']
   };
 
   const reward = rewards[current];
@@ -124,6 +387,27 @@ function giftMarkup() {
       <div class="gift-base"></div>
     </div>
     <p id="giftMessage" class="message">Tap the gift to discover your surprise.</p>`;
+}
+
+function animalKingdom() {
+  return `
+    <div class="animal-kingdom">
+      <div class="animal-card">🦊</div>
+      <div class="animal-card">🐰</div>
+      <div class="animal-card">🐼</div>
+      <div class="animal-card">🦌</div>
+      <div class="animal-card">🐻</div>
+      <div class="animal-card">🦋</div>
+    </div>
+    <button onclick="revealAnimalWish()">Discover Your Animal Kingdom Wish 🌸</button>
+    <p id="animalWish" class="message animal-wish"></p>`;
+}
+
+function revealAnimalWish() {
+  $('animalWish').innerHTML =
+    '🦊 May happiness follow you like a little friend. 🐰 May your days be gentle and peaceful. 🦋 May your dreams grow colourful wings. 🌸 And may Allah fill your life with countless blessings. Ameen! 💜';
+
+  burstConfetti(30);
 }
 
 function mysteryBoxes() {
@@ -211,6 +495,42 @@ function capsuleGame() {
     <p id="gameMessage" class="message">Tap the time capsule to open your future message.</p>`;
 }
 
+function grandGiftMarkup() {
+  return `
+    <div class="grand-gift" id="grandGift" onclick="openGrandGift()">
+      <div class="gift-surprise" id="grandGiftSurprise">🎂🎉💗</div>
+      <div class="gift-base"></div>
+      <div class="gift-ribbon"></div>
+      <div class="gift-lid"></div>
+    </div>
+    <p id="grandGiftMessage" class="message">
+      Tap the grand gift to open your final surprise! 🎁
+    </p>`;
+}
+
+function finalCelebration() {
+  return `
+    <div class="final-cake">🎂</div>
+    <h1 class="final-title">HAPPY BIRTHDAY TALIHAAA! 🎉</h1>
+    <div style="font-size:42px;text-align:center;margin:20px">
+      🎈🎈🎈🎈🎈
+    </div>
+    <div class="message">
+      May Allah bless you with happiness, peace, good health and success.
+      May every good wish in your heart come true.
+      May your future be bright, your days be peaceful and your life be
+      filled with countless blessings. Ameen. 🤲💜
+
+      <br><br>
+      Jaawwn, Lihaww, keep smiling and shining.
+      This little birthday world was made with care, just for you.
+      <br><br>
+      From Arhuu 💜
+    </div>`;
+}
+
+/* PAGE CONTENT */
+
 function specialContent(index) {
   if (index === 1) {
     return `<div id="countdown" class="visual">10</div>
@@ -222,37 +542,42 @@ function specialContent(index) {
 
   if (index === 12) return memoryGallery();
   if (index === 18) return ourPictureFrame();
+  if (index === 19) return animalKingdom();
 
   if ([15,16].includes(index)) return giftMarkup();
 
-  if (index === 13) return `<button onclick="catchHearts()">Catch the hearts 💗</button>
-    <p id="gameMessage" class="message">Collected: 0 / 5</p>
-    <div id="heartGame"></div>`;
+  if (index === 13) return `
+    <button onclick="catchHearts()">Catch the hearts 💗</button>
+    <p id="gameMessage" class="message">Collected: 0 / 5</p>`;
 
-  if (index === 14) return `<input id="answer" placeholder="Your answer..." />
+  if (index === 14) return `
+    <input id="answer" placeholder="Your answer..." />
     <button onclick="checkAnswer()">Check answer</button>
     <p id="gameMessage" class="message"></p>`;
 
-  if (index === 19) return `<button onclick="findStar()">Search for the star ✨</button>
+  if (index === 20) return `
+    <button onclick="findStar()">Search for the star ✨</button>
     <p id="gameMessage" class="message"></p>`;
 
-  if (index === 20) return mysteryBoxes();
-  if (index === 21) return shootingStarGame();
+  if (index === 21) return mysteryBoxes();
+  if (index === 22) return shootingStarGame();
 
-  if (index === 22) return `
+  if (index === 23) return `
     <input id="puzzleAnswer" placeholder="Your answer..." />
     <button onclick="checkPuzzle()">Check answer 🧩</button>
     <p id="gameMessage" class="message"></p>`;
 
-  if (index === 24) return wheelGame();
-  if (index === 25) return gardenGame();
-  if (index === 26) return bubbleGame();
-  if (index === 27) return capsuleGame();
-
-  if (index === 28) return `<div id="finalTimer" class="visual">✨</div>`;
+  if (index === 25) return wheelGame();
+  if (index === 26) return gardenGame();
+  if (index === 27) return bubbleGame();
+  if (index === 28) return capsuleGame();
+  if (index === 29) return grandGiftMarkup();
+  if (index === 30) return finalCelebration();
 
   return '';
 }
+
+/* RENDER PAGES */
 
 function renderPage() {
   const p = pages[current];
@@ -270,28 +595,38 @@ function renderPage() {
     </div>`;
 
   $('pageCount').textContent =
-    `${String(current+1).padStart(2,'0')} / 30`;
+    `${String(current+1).padStart(2,'0')} / 31`;
 
-  $('progress').style.width = `${((current+1)/30)*100}%`;
+  $('progress').style.width = `${((current+1)/31)*100}%`;
+
   $('prevBtn').disabled = current === 0;
 
   $('nextBtn').textContent =
-    current === 29 ? 'Start Again ↻' : 'Next Surprise →';
+    current === 29 ? 'Open the Finale →' :
+    current === 30 ? 'The End ✨' :
+    'Next Surprise →';
+
+  $('nextBtn').disabled =
+    current === 29 || current === 30;
 
   if (current !== 1) setSong(p[5]);
 
-  if (current === 29) grandFinale();
+  if (current === 30 && !finalePlayed) {
+    finalePlayed = true;
+    grandFinale();
+  }
 }
 
 function changePage(next) {
-  if (changing) return;
+  if (changing || next < 0 || next > 30) return;
 
   changing = true;
+
   page.classList.remove('page-enter');
   page.classList.add('page-exit');
 
   setTimeout(() => {
-    current = Math.max(0,Math.min(29,next));
+    current = next;
 
     page.classList.remove('page-exit');
     renderPage();
@@ -301,10 +636,12 @@ function changePage(next) {
   },350);
 }
 
+/* GIFTS */
+
 function openGift() {
   const rewards = {
-    15: ['👑✨', 'A Royal Surprise!', 'You deserve a crown of happiness!'],
-    16: ['🧸🌹', 'A Teddy for Lihaww!', 'Sending a little teddy and lots of flowers!']
+    15:['👑✨','A Royal Surprise!','You deserve a crown of happiness!'],
+    16:['🧸🌹','A Teddy for Lihaww!','Sending a little teddy and lots of flowers!']
   };
 
   const reward = rewards[current];
@@ -321,11 +658,32 @@ function openGift() {
   burstConfetti(65);
 }
 
+function openGrandGift() {
+  if (current !== 29 || grandGiftOpened) return;
+
+  grandGiftOpened = true;
+
+  $('grandGift').classList.add('open');
+
+  $('grandGiftMessage').innerHTML = `
+    <h2>🎉 THE GRAND GIFT IS OPEN! 🎉</h2>
+    A cake, balloons and a birthday celebration are waiting for you!
+    <br><br>
+    Your final surprise is ready, Talihaa! 💗
+  `;
+
+  $('nextBtn').disabled = false;
+
+  burstConfetti(100);
+}
+
+/* MINI GAMES */
+
 function openMystery(choice) {
   const rewards = [
-    ['🌹', 'A beautiful rose for Lihaww! May your days bloom with happiness.'],
-    ['👑', 'A little crown! Keep shining and reaching for your dreams.'],
-    ['💎', 'A sparkling wish! May your future be full of wonderful moments.']
+    ['🌹','A beautiful rose for Lihaww! May your days bloom with happiness.'],
+    ['👑','A little crown! Keep shining and reaching for your dreams.'],
+    ['💎','A sparkling wish! May your future be full of wonderful moments.']
   ];
 
   const reward = rewards[choice];
@@ -338,8 +696,7 @@ function openMystery(choice) {
 
 function revealStarWish() {
   const star = $('shootingStar');
-
-  if (star.dataset.opened) return;
+  if (!star || star.dataset.opened) return;
 
   star.dataset.opened = 'yes';
   star.style.transform = 'scale(1.6) rotate(25deg)';
@@ -406,8 +763,8 @@ function spinWheel() {
     '🦋 A year full of beautiful new beginnings!'
   ];
 
-  const selected = Math.floor(Math.random() * rewards.length);
-  const rotation = 1800 + Math.random() * 900;
+  const selected = Math.floor(Math.random()*rewards.length);
+  const rotation = 1800 + Math.random()*900;
 
   wheel.style.transform = `rotate(${rotation}deg)`;
 
@@ -420,7 +777,7 @@ function spinWheel() {
     wheelSpinning = false;
 
     burstConfetti(45);
-  }, 4200);
+  },4200);
 }
 
 function gardenSurprise(index) {
@@ -435,7 +792,7 @@ function gardenSurprise(index) {
   burstConfetti(15);
 }
 
-function popOneBubble(bubble, index) {
+function popOneBubble(bubble) {
   if (bubble.dataset.popped) return;
 
   bubble.dataset.popped = 'yes';
@@ -443,7 +800,7 @@ function popOneBubble(bubble, index) {
   bubble.style.opacity = '0';
   bubble.style.pointerEvents = 'none';
 
-  setTimeout(() => bubble.remove(), 250);
+  setTimeout(() => bubble.remove(),250);
 
   collectedBubbles++;
 
@@ -466,6 +823,7 @@ function openCapsule() {
   if (message.dataset.opened) return;
 
   message.dataset.opened = 'yes';
+
   message.innerHTML = `
     <h2>💌 A Message to Future Talihaa</h2>
     Dear future Talihaa, keep believing in yourself.
@@ -476,11 +834,26 @@ function openCapsule() {
   burstConfetti(35);
 }
 
-function burstConfetti(amount=50) {
-  const layer = $('effects');
-  if (!layer) return;
+/* CONFETTI AND BALLOONS */
 
-  const colors = ['#ff72bd','#9c62ff','#e9c77a','#fff3fb','#52d6ff'];
+function ensureEffects() {
+  let layer = $('effects');
+
+  if (!layer) {
+    layer = document.createElement('div');
+    layer.id = 'effects';
+    document.body.appendChild(layer);
+  }
+
+  return layer;
+}
+
+function burstConfetti(amount=50) {
+  const layer = ensureEffects();
+
+  const colors = [
+    '#ff72bd','#9c62ff','#e9c77a','#fff3fb','#52d6ff'
+  ];
 
   for (let i=0;i<amount;i++) {
     const el = document.createElement('i');
@@ -492,36 +865,42 @@ function burstConfetti(amount=50) {
 
     layer.appendChild(el);
 
-    setTimeout(()=>el.remove(),5500);
+    setTimeout(() => el.remove(),5500);
   }
 }
 
 function grandFinale() {
   burstConfetti(150);
 
-  const layer = $('effects');
-  const colors = ['#ff72bd','#9c62ff','#e9c77a','#ff4d6d','#6ee7ff'];
+  const layer = ensureEffects();
 
-  for(let i=0;i<14;i++) {
+  const colors = [
+    '#ff72bd','#9c62ff','#e9c77a','#ff4d6d','#6ee7ff'
+  ];
+
+  for (let i=0;i<14;i++) {
     const b = document.createElement('div');
 
-    b.className='balloon';
-    b.style.left=(i*7+Math.random()*3)+'%';
-    b.style.background=colors[i%colors.length];
-    b.style.animationDelay=(Math.random()*1.5)+'s';
+    b.className = 'balloon';
+    b.style.left = (i*7+Math.random()*3)+'%';
+    b.style.background = colors[i%colors.length];
+    b.style.animationDelay = (Math.random()*1.5)+'s';
 
     layer.appendChild(b);
 
-    setTimeout(()=>{
+    setTimeout(() => {
       b.classList.add('pop');
-      setTimeout(()=>b.remove(),300);
+      setTimeout(() => b.remove(),300);
     },3500+Math.random()*1800);
   }
 }
 
+/* OPENING COUNTDOWN */
+
 function countdownStart() {
   if (countdownTimer) clearInterval(countdownTimer);
 
+  music.pause();
   music.src = songs.countdown;
   music.volume = 0.3;
 
@@ -546,36 +925,37 @@ function countdownStart() {
       'Press play on your browser if audio is blocked.';
   });
 
-  let seconds=10;
+  let seconds = 10;
+  $('countdown').textContent = seconds;
 
-  $('countdown').textContent=seconds;
-
-  countdownTimer=setInterval(()=>{
+  countdownTimer = setInterval(() => {
     seconds--;
-    $('countdown').textContent=seconds;
+    $('countdown').textContent = seconds;
 
-    if(seconds<=0) {
+    if (seconds <= 0) {
       clearInterval(countdownTimer);
 
-      countdownFinished=true;
+      countdownFinished = true;
 
       $('birthdayReveal').classList.remove('hidden');
-      $('countdownText').textContent='HAPPY BIRTHDAY TALIHAAA! 🎉';
+      $('countdownText').textContent = 'HAPPY BIRTHDAY TALIHAAA! 🎉';
 
-      grandFinale();
+      burstConfetti(80);
       checkCountdownDone();
     }
   },1000);
 }
 
 function checkCountdownDone() {
-  if(countdownFinished && audioFinished) {
+  if (countdownFinished && audioFinished) {
     $('countdownText').textContent =
       'Your birthday celebration is ready! Press Next Surprise.';
   }
 }
 
-$('startBtn').addEventListener('click',()=>{
+/* BUTTONS AND STARTUP */
+
+$('startBtn').addEventListener('click',() => {
   $('intro').classList.add('hidden');
   app.classList.remove('hidden');
 
@@ -583,27 +963,42 @@ $('startBtn').addEventListener('click',()=>{
   renderPage();
 });
 
-$('nextBtn').addEventListener('click',()=>{
-  if(current===1) {
-    if(!countdownFinished || !audioFinished) {
+$('nextBtn').addEventListener('click',() => {
+  if (current === 1) {
+    if (!countdownFinished || !audioFinished) {
       $('countdownText').textContent =
         'Wait for the countdown and birthday audio to finish 💜';
       return;
     }
   }
 
-  if(current===29) changePage(0);
-  else changePage(current+1);
+  if (current === 29 && !grandGiftOpened) {
+    $('grandGiftMessage').textContent =
+      'First tap and open your grand gift! 🎁';
+    return;
+  }
+
+  if (current >= 30) return;
+
+  changePage(current+1);
 });
 
-$('prevBtn').addEventListener('click',()=>{
-  changePage(current-1);
+$('prevBtn').addEventListener('click',() => {
+  if (current > 0) changePage(current-1);
 });
 
-const oldRender = renderPage;
+/* START FALLING DECORATIONS ON EVERY PAGE */
+
+startFallingDecorations();
+
+/* START COUNTDOWN WHEN ITS PAGE OPENS */
+
+const originalRenderPage = renderPage;
 
 renderPage = function() {
-  oldRender();
+  originalRenderPage();
 
-  if(current===1) countdownStart();
+  if (current === 1) {
+    countdownStart();
+  }
 };
