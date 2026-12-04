@@ -1,7 +1,9 @@
+
 const $ = id => document.getElementById(id);
 const app = $('app');
 const page = $('page');
 const music = $('music');
+
 let current = 0;
 let changing = false;
 let countdownTimer = null;
@@ -51,15 +53,23 @@ const pages = [
 ['HAPPY BIRTHDAY TALIHAAA!','Happy Birthday, Talihaa!','From Arhuu, for Lihaww. 💜','Happy Birthday, My Princess! Jaawwn, Shota Don, may your new year be filled with peace, happiness, success and beautiful memories. Keep smiling and keep shining! 🎉🎂💗','🎂','letter']
 ];
 
-const memories = [
-'chat1.png.jpeg','chat2.png.jpeg','chat3.png.jpeg',
-'chat4.png.jpeg','chat5.png.jpeg','chat6.png.jpeg'
+const chatMemories = [
+  'chat1.png.jpeg',
+  'chat2.png.jpeg',
+  'chat3.png.jpeg',
+  'chat4.png.jpeg',
+  'chat5.png.jpeg'
 ];
+
+const ourPicture = 'chat6.png.jpeg';
 
 function setSong(key) {
   if (key === 'countdown') return;
+
   const src = songs[key];
+
   if (!src || music.getAttribute('src') === src) return;
+
   music.pause();
   music.src = src;
   music.volume = 0.22;
@@ -71,102 +81,193 @@ function textBlock(text, cls='message') {
 }
 
 function memoryGallery() {
-  return `<div class="gallery">${memories.map((src,i)=>`
-    <figure>
-      <img class="memory" src="${src}" alt="Memory ${i+1}" loading="lazy"
-        onclick="this.classList.toggle('clear')"
-        onerror="this.outerHTML='<p class=message>Image not found: ${src}</p>'">
-      <figcaption>Memory ${i+1} · Tap to reveal</figcaption>
-    </figure>`).join('')}</div>`;
+  return `<div class="gallery">
+    ${chatMemories.map((src,i)=>`
+      <figure class="memory-card">
+        <img class="memory"
+          src="${src}"
+          alt="Chat memory ${i+1}"
+          loading="lazy"
+          onclick="this.classList.toggle('clear')"
+          onerror="this.outerHTML='<p class=message>Image not found: ${src}</p>'">
+        <figcaption>Chat Memory ${i+1} · Tap to reveal</figcaption>
+      </figure>
+    `).join('')}
+  </div>`;
+}
+
+function ourPictureFrame() {
+  return `<div class="our-picture-wrap">
+    <img
+      class="memory our-picture"
+      src="${ourPicture}"
+      alt="Our picture"
+      onclick="this.classList.toggle('clear')"
+      onerror="this.outerHTML='<p class=message>Image not found: ${ourPicture}</p>'">
+    <p class="picture-caption">Our Picture · Tap to reveal 💗</p>
+  </div>`;
 }
 
 function giftMarkup() {
-  return `<div class="gift" id="gift" onclick="openGift()">
-    <div class="gift-surprise" id="giftSurprise">💎🌹✨</div>
-    <div class="gift-lid"></div><div class="gift-base"></div>
-  </div><p id="giftMessage" class="message">Tap the gift to open your surprise.</p>`;
+  const rewards = {
+    15: ['👑✨', 'A Royal Surprise!', 'You deserve a crown of happiness!'],
+    16: ['🧸🌹', 'A Teddy for Lihaww!', 'Sending a little teddy and lots of flowers!'],
+    20: ['🎂🎈', 'Birthday Celebration!', 'Let the balloons and birthday magic begin!']
+  };
+
+  const reward = rewards[current];
+
+  return `
+    <div class="gift" id="gift" onclick="openGift()">
+      <div class="gift-surprise" id="giftSurprise">${reward[0]}</div>
+      <div class="gift-lid"></div>
+      <div class="gift-base"></div>
+    </div>
+    <p id="giftMessage" class="message">
+      Tap the gift to discover your surprise.
+    </p>`;
 }
 
 function specialContent(index) {
   if (index === 1) {
     return `<div id="countdown" class="visual">10</div>
       <p class="message" id="countdownText">Your celebration is getting closer...</p>
-      <div id="birthdayReveal" class="hidden"><h2>HAPPY BIRTHDAY TALIHAAA! 🎉</h2></div>`;
+      <div id="birthdayReveal" class="hidden">
+        <h2>HAPPY BIRTHDAY TALIHAAA! 🎉</h2>
+      </div>`;
   }
-  if (index === 12 || index === 18) return memoryGallery();
-  if ([15,16,20,21].includes(index)) return giftMarkup();
-  if (index === 13) return `<button onclick="catchHearts()">Catch the hearts 💗</button><p id="gameMessage" class="message">Collected: 0 / 5</p><div id="heartGame"></div>`;
-  if (index === 14) return `<input id="answer" placeholder="Your answer..." /><button onclick="checkAnswer()">Check answer</button><p id="gameMessage" class="message"></p>`;
-  if (index === 19) return `<button onclick="findStar()">Search for the star ✨</button><p id="gameMessage" class="message"></p>`;
-  if (index === 22) return `<button onclick="checkPuzzle()">Reveal answer</button><p id="gameMessage" class="message"></p>`;
-  if (index === 24) return `<button onclick="spinWheel()">Spin the wheel</button><p id="gameMessage" class="message"></p>`;
-  if (index === 26) return `<button onclick="popBubbles()">Pop bubbles 🫧</button><p id="gameMessage" class="message"></p>`;
+
+  if (index === 12) return memoryGallery();
+  if (index === 18) return ourPictureFrame();
+
+  if ([15,16,20].includes(index)) return giftMarkup();
+
+  if (index === 13) return `<button onclick="catchHearts()">Catch the hearts 💗</button>
+    <p id="gameMessage" class="message">Collected: 0 / 5</p>
+    <div id="heartGame"></div>`;
+
+  if (index === 14) return `<input id="answer" placeholder="Your answer..." />
+    <button onclick="checkAnswer()">Check answer</button>
+    <p id="gameMessage" class="message"></p>`;
+
+  if (index === 19) return `<button onclick="findStar()">Search for the star ✨</button>
+    <p id="gameMessage" class="message"></p>`;
+
+  if (index === 22) return `<button onclick="checkPuzzle()">Reveal answer</button>
+    <p id="gameMessage" class="message"></p>`;
+
+  if (index === 24) return `<button onclick="spinWheel()">Spin the wheel</button>
+    <p id="gameMessage" class="message"></p>`;
+
+  if (index === 26) return `<button onclick="popBubbles()">Pop bubbles 🫧</button>
+    <p id="gameMessage" class="message"></p>`;
+
   if (index === 28) return `<div id="finalTimer" class="visual">✨</div>`;
+
   return '';
 }
 
 function renderPage() {
   const p = pages[current];
+
   page.innerHTML = `
     <div class="page-enter">
-      <div class="eyebrow animated-text">SURPRISE ${String(current+1).padStart(2,'0')} · ${p[0]}</div>
+      <div class="eyebrow animated-text">
+        SURPRISE ${String(current+1).padStart(2,'0')} · ${p[0]}
+      </div>
       <div class="visual">${p[4]}</div>
       <h1 class="animated-text">${p[1]}</h1>
       <div class="lead animated-text">${p[2]}</div>
       ${textBlock(p[3])}
       ${specialContent(current)}
     </div>`;
-  $('pageCount').textContent = `${String(current+1).padStart(2,'0')} / 30`;
+
+  $('pageCount').textContent =
+    `${String(current+1).padStart(2,'0')} / 30`;
+
   $('progress').style.width = `${((current+1)/30)*100}%`;
   $('prevBtn').disabled = current === 0;
-  $('nextBtn').textContent = current === 29 ? 'Start Again ↻' : 'Next Surprise →';
+
+  $('nextBtn').textContent =
+    current === 29 ? 'Start Again ↻' : 'Next Surprise →';
+
   if (current !== 1) setSong(p[5]);
+
   if (current === 29) grandFinale();
 }
 
 function changePage(next) {
   if (changing) return;
+
   changing = true;
   page.classList.remove('page-enter');
   page.classList.add('page-exit');
+
   setTimeout(() => {
     current = Math.max(0,Math.min(29,next));
+
     page.classList.remove('page-exit');
     renderPage();
+
     changing = false;
     window.scrollTo({top:0,behavior:'smooth'});
   },350);
 }
 
 function openGift() {
+  const rewards = {
+    15: ['👑✨', 'A Royal Surprise!', 'You deserve a crown of happiness!'],
+    16: ['🧸🌹', 'A Teddy for Lihaww!', 'Sending a little teddy and lots of flowers!'],
+    20: ['🎂🎈', 'Birthday Celebration!', 'Let the balloons and birthday magic begin!']
+  };
+
+  const reward = rewards[current];
   const gift = $('gift');
-  if (!gift) return;
+
+  if (!gift || !reward || gift.classList.contains('open')) return;
+
   gift.classList.add('open');
-  $('giftMessage').innerHTML = 'A little treasure for you! 💎🌹✨<br>May happiness always find you.';
+  $('giftSurprise').textContent = reward[0];
+
+  $('giftMessage').innerHTML =
+    `<h2>${reward[1]}</h2>${reward[2]} 💜`;
+
   burstConfetti(65);
-  setTimeout(() => {
-    $('giftSurprise').textContent = '💎🌹🧸✨';
-  },250);
 }
 
 function checkAnswer() {
   const val = $('answer').value.trim().toLowerCase();
-  $('gameMessage').textContent = val.includes('piano') ? 'Correct! 🎹 Well done!' : 'Try again, you can do it!';
+
+  $('gameMessage').textContent =
+    val.includes('piano')
+      ? 'Correct! 🎹 Well done!'
+      : 'Try again, you can do it!';
 }
+
 function catchHearts() {
-  $('gameMessage').textContent = '💗 💗 💗 💗 💗 — You collected all five!';
+  $('gameMessage').textContent =
+    '💗 💗 💗 💗 💗 — You collected all five!';
+
   burstConfetti(25);
 }
+
 function findStar() {
-  $('gameMessage').textContent = 'You found the hidden star! ⭐ Surprise unlocked!';
+  $('gameMessage').textContent =
+    'You found the hidden star! ⭐ Surprise unlocked!';
+
   burstConfetti(25);
 }
+
 function checkPuzzle() {
   $('gameMessage').textContent = 'The answer is M! 🧩';
 }
+
 function spinWheel() {
-  $('gameMessage').textContent = ['🌹 A rose','🎁 A gift','💗 A heart','✨ A wish'][Math.floor(Math.random()*4)];
+  $('gameMessage').textContent =
+    ['🌹 A rose','🎁 A gift','💗 A heart','✨ A wish']
+      [Math.floor(Math.random()*4)];
 }
+
 function popBubbles() {
   $('gameMessage').textContent = 'Pop! Pop! Pop! 🫧✨';
   burstConfetti(20);
@@ -175,93 +276,129 @@ function popBubbles() {
 function burstConfetti(amount=50) {
   const layer = $('effects');
   const colors = ['#ff72bd','#9c62ff','#e9c77a','#fff3fb','#52d6ff'];
+
   for (let i=0;i<amount;i++) {
     const el = document.createElement('i');
+
     el.className = 'confetti';
     el.style.left = Math.random()*100+'%';
     el.style.background = colors[i%colors.length];
     el.style.animationDuration = (2+Math.random()*3)+'s';
+
     layer.appendChild(el);
+
     setTimeout(()=>el.remove(),5500);
   }
 }
 
 function grandFinale() {
   burstConfetti(150);
+
   const layer = $('effects');
   const colors = ['#ff72bd','#9c62ff','#e9c77a','#ff4d6d','#6ee7ff'];
+
   for(let i=0;i<14;i++) {
     const b = document.createElement('div');
+
     b.className='balloon';
     b.style.left=(i*7+Math.random()*3)+'%';
     b.style.background=colors[i%colors.length];
     b.style.animationDelay=(Math.random()*1.5)+'s';
+
     layer.appendChild(b);
-    setTimeout(()=>{ b.classList.add('pop'); setTimeout(()=>b.remove(),300); },3500+Math.random()*1800);
+
+    setTimeout(()=>{
+      b.classList.add('pop');
+      setTimeout(()=>b.remove(),300);
+    },3500+Math.random()*1800);
   }
 }
 
 function countdownStart() {
+  if (countdownTimer) clearInterval(countdownTimer);
+
   music.src = songs.countdown;
   music.volume = 0.3;
+
   countdownFinished = false;
   audioFinished = false;
-  music.onended = () => { audioFinished = true; };
-  music.onerror = () => {
-    $('countdownText').textContent = 'Audio could not load. Check countdownbirthday.m4a filename.';
+
+  music.onended = () => {
     audioFinished = true;
+    checkCountdownDone();
   };
-  music.play().catch(()=> {
-    $('countdownText').textContent = 'Press play on your browser if audio is blocked.';
+
+  music.onerror = () => {
+    $('countdownText').textContent =
+      'Audio could not load. Check countdownbirthday.m4a filename.';
+
+    audioFinished = true;
+    checkCountdownDone();
+  };
+
+  music.play().catch(() => {
+    $('countdownText').textContent =
+      'Press play on your browser if audio is blocked.';
   });
+
   let seconds=10;
+
   $('countdown').textContent=seconds;
+
   countdownTimer=setInterval(()=>{
     seconds--;
     $('countdown').textContent=seconds;
+
     if(seconds<=0) {
       clearInterval(countdownTimer);
+
       countdownFinished=true;
+
       $('birthdayReveal').classList.remove('hidden');
       $('countdownText').textContent='HAPPY BIRTHDAY TALIHAAA! 🎉';
+
       grandFinale();
       checkCountdownDone();
     }
   },1000);
 }
+
 function checkCountdownDone() {
   if(countdownFinished && audioFinished) {
-    $('countdownText').textContent='Your birthday celebration is ready! Press Next Surprise.';
+    $('countdownText').textContent =
+      'Your birthday celebration is ready! Press Next Surprise.';
   }
 }
 
 $('startBtn').addEventListener('click',()=>{
   $('intro').classList.add('hidden');
   app.classList.remove('hidden');
+
   setSong('dream');
   renderPage();
 });
+
 $('nextBtn').addEventListener('click',()=>{
   if(current===1) {
     if(!countdownFinished || !audioFinished) {
-      $('countdownText').textContent='Wait for the countdown and birthday audio to finish 💜';
+      $('countdownText').textContent =
+        'Wait for the countdown and birthday audio to finish 💜';
       return;
     }
   }
+
   if(current===29) changePage(0);
   else changePage(current+1);
 });
-$('prevBtn').addEventListener('click',()=>changePage(current-1));
 
-music.addEventListener('ended',()=>{
-  if(current===1) {
-    audioFinished=true;
-    checkCountdownDone();
-  }
+$('prevBtn').addEventListener('click',()=>{
+  changePage(current-1);
 });
 
 const oldRender = renderPage;
+
 renderPage = function() {
   oldRender();
+
   if(current===1) countdownStart();
 };
