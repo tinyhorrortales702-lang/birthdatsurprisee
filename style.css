@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 :root {
@@ -78,6 +79,7 @@ header {
   height: 3px;
   background: #ffffff18;
 }
+
 #progress {
   height: 100%;
   width: 0;
@@ -115,7 +117,13 @@ h1,h2 {
 
 h1 { font-size: clamp(38px,7vw,68px); margin: 15px 0; }
 h2 { font-size: clamp(27px,5vw,42px); }
-.lead { color: #e5cde9; font-size: 18px; line-height: 1.8; }
+
+.lead {
+  color: #e5cde9;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
 .message {
   color: #f6e8f4;
   font-size: 17px;
@@ -129,6 +137,7 @@ h2 { font-size: clamp(27px,5vw,42px); }
   opacity: 0;
   animation: textIn .7s ease forwards;
 }
+
 .animated-text:nth-child(2) { animation-delay: .2s; }
 .animated-text:nth-child(3) { animation-delay: .4s; }
 .animated-text:nth-child(4) { animation-delay: .6s; }
@@ -140,12 +149,32 @@ h2 { font-size: clamp(27px,5vw,42px); }
   animation: float 3s ease-in-out infinite;
 }
 
+/* Five separate chat screenshots */
+
+.gallery {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin: 30px auto;
+}
+
+.memory-card {
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px;
+  border: 1px solid #e9c77a66;
+  border-radius: 18px;
+  background: linear-gradient(145deg,#28143a,#100a19);
+  box-shadow: 0 12px 35px #0007;
+}
+
 .memory {
   width: 100%;
   max-height: 78vh;
   object-fit: contain;
   display: block;
-  margin: 22px auto;
+  margin: 0 auto;
   border: 1px solid #e9c77a88;
   border-radius: 14px;
   background: #08050d;
@@ -153,7 +182,38 @@ h2 { font-size: clamp(27px,5vw,42px); }
   transition: filter .4s, transform .4s;
   cursor: pointer;
 }
-.memory.clear { filter: blur(0); transform: scale(1.01); }
+
+.memory.clear {
+  filter: blur(0);
+  transform: scale(1.01);
+}
+
+.memory-card figcaption,
+.picture-caption {
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin: 12px 0 2px;
+}
+
+/* Special page for the photo of both of you */
+
+.our-picture-wrap {
+  width: min(760px,100%);
+  margin: 30px auto;
+  padding: 14px;
+  border: 1px solid var(--gold);
+  border-radius: 22px;
+  background: linear-gradient(145deg,#3a1c4e,#160d22);
+  box-shadow: 0 0 35px #ff72bd33, 0 18px 50px #0008;
+}
+
+.our-picture {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 14px;
+}
 
 .gift {
   width: 150px;
@@ -163,6 +223,7 @@ h2 { font-size: clamp(27px,5vw,42px); }
   cursor: pointer;
   perspective: 600px;
 }
+
 .gift-base {
   position: absolute;
   bottom: 0;
@@ -172,6 +233,7 @@ h2 { font-size: clamp(27px,5vw,42px); }
   border: 2px solid var(--gold);
   border-radius: 7px;
 }
+
 .gift-base:before {
   content: '';
   position: absolute;
@@ -180,6 +242,7 @@ h2 { font-size: clamp(27px,5vw,42px); }
   height: 100%;
   background: linear-gradient(90deg,#f6d68c,#fff0b4,#bd873b);
 }
+
 .gift-lid {
   position: absolute;
   top: 10px;
@@ -193,7 +256,11 @@ h2 { font-size: clamp(27px,5vw,42px); }
   transition: transform .8s;
   z-index: 2;
 }
-.gift.open .gift-lid { transform: rotate(-115deg) translateY(-25px); }
+
+.gift.open .gift-lid {
+  transform: rotate(-115deg) translateY(-25px);
+}
+
 .gift-surprise {
   position: absolute;
   width: 100%;
@@ -203,13 +270,20 @@ h2 { font-size: clamp(27px,5vw,42px); }
   transform: translateY(30px) scale(.4);
   transition: .7s;
 }
+
 .gift.open .gift-surprise {
   opacity: 1;
   transform: translateY(-55px) scale(1.2);
 }
 
-.poem-line { margin: 15px 0; color: #ffd4ed; font: 25px 'Cormorant Garamond',serif; }
+.poem-line {
+  margin: 15px 0;
+  color: #ffd4ed;
+  font: 25px 'Cormorant Garamond',serif;
+}
+
 .actions { margin-top: 25px; }
+
 footer {
   display: flex;
   justify-content: space-between;
@@ -225,12 +299,14 @@ footer {
   overflow: hidden;
   z-index: 10;
 }
+
 .fall {
   position: absolute;
   top: -40px;
   animation: fall linear forwards;
   font-size: 25px;
 }
+
 .confetti {
   position: absolute;
   width: 9px;
@@ -238,6 +314,7 @@ footer {
   top: -20px;
   animation: fall linear forwards;
 }
+
 .balloon {
   position: absolute;
   bottom: -140px;
@@ -247,6 +324,7 @@ footer {
   animation: rise 4s ease-out forwards;
   box-shadow: inset -8px -7px 12px #0003;
 }
+
 .balloon:after {
   content: '';
   position: absolute;
@@ -256,35 +334,74 @@ footer {
   left: 50%;
   top: 58px;
 }
+
 .balloon.pop { animation: pop .25s forwards; }
 
 @keyframes pageIn {
-  from { opacity:0; transform:translateX(55px) scale(.97); filter:blur(8px); }
-  to { opacity:1; transform:translateX(0) scale(1); filter:blur(0); }
+  from {
+    opacity:0;
+    transform:translateX(55px) scale(.97);
+    filter:blur(8px);
+  }
+  to {
+    opacity:1;
+    transform:translateX(0) scale(1);
+    filter:blur(0);
+  }
 }
+
 @keyframes pageOut {
-  to { opacity:0; transform:translateX(-45px) scale(.97); filter:blur(8px); }
+  to {
+    opacity:0;
+    transform:translateX(-45px) scale(.97);
+    filter:blur(8px);
+  }
 }
+
 @keyframes textIn {
-  from { opacity:0; transform:translateY(22px); }
-  to { opacity:1; transform:translateY(0); }
+  from {
+    opacity:0;
+    transform:translateY(22px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
 }
+
 @keyframes float {
   0%,100% { transform:translateY(0); }
   50% { transform:translateY(-13px); }
 }
+
 @keyframes fall {
-  to { transform:translateY(110vh) rotate(650deg); opacity:0; }
+  to {
+    transform:translateY(110vh) rotate(650deg);
+    opacity:0;
+  }
 }
+
 @keyframes rise {
   to { transform:translateY(-120vh) rotate(12deg); }
 }
+
 @keyframes pop {
-  to { opacity:0; transform:scale(1.8); }
+  to {
+    opacity:0;
+    transform:scale(1.8);
+  }
 }
 
 @media(max-width:600px) {
-  main { margin-top:18px; min-height:65vh; }
-  footer button { padding:12px 13px; font-size:12px; }
+  main {
+    margin-top:18px;
+    min-height:65vh;
+  }
+
+  footer button {
+    padding:12px 13px;
+    font-size:12px;
+  }
+
   .message { font-size:15px; }
 }
