@@ -65,7 +65,11 @@ button:hover {
 }
 
 .intro-card p { color: var(--muted); }
-.moon { font-size: 55px; animation: float 3s infinite ease-in-out; }
+
+.moon {
+  font-size: 55px;
+  animation: float 3s infinite ease-in-out;
+}
 
 header {
   display: flex;
@@ -88,6 +92,8 @@ header {
 }
 
 main {
+  position: relative;
+  z-index: 2;
   width: min(1000px, 92%);
   min-height: 68vh;
   margin: 35px auto 25px;
@@ -98,6 +104,11 @@ main {
   box-shadow: 0 20px 80px #0008, 0 0 50px #9c62ff12;
   text-align: center;
   overflow: hidden;
+}
+
+#intro, header, footer {
+  position: relative;
+  z-index: 2;
 }
 
 .page-enter { animation: pageIn .75s cubic-bezier(.2,.8,.2,1) both; }
@@ -149,7 +160,7 @@ h2 { font-size: clamp(27px,5vw,42px); }
   animation: float 3s ease-in-out infinite;
 }
 
-/* Five separate chat screenshots */
+/* Chat memories */
 
 .gallery {
   width: 100%;
@@ -196,7 +207,7 @@ h2 { font-size: clamp(27px,5vw,42px); }
   margin: 12px 0 2px;
 }
 
-/* Special page for the photo of both of you */
+/* Our Picture */
 
 .our-picture-wrap {
   width: min(760px,100%);
@@ -292,19 +303,27 @@ footer {
   margin: 20px auto 35px;
 }
 
+/* Falling decorations layer */
+
 #effects {
   position: fixed;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  z-index: 10;
+  z-index: 5;
 }
 
 .fall {
   position: absolute;
-  top: -40px;
-  animation: fall linear forwards;
+  top: -60px;
+  display: block;
   font-size: 25px;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+  animation: fall linear forwards;
+  filter: drop-shadow(0 0 7px #ffb5e8aa);
 }
 
 .confetti {
@@ -336,6 +355,8 @@ footer {
 }
 
 .balloon.pop { animation: pop .25s forwards; }
+
+/* Animations */
 
 @keyframes pageIn {
   from {
@@ -375,8 +396,14 @@ footer {
 }
 
 @keyframes fall {
-  to {
-    transform:translateY(110vh) rotate(650deg);
+  0% {
+    transform:translate3d(0,-5vh,0) rotate(0deg);
+    opacity:0;
+  }
+  10% { opacity:.85; }
+  85% { opacity:.75; }
+  100% {
+    transform:translate3d(var(--drift,40px),110vh,0) rotate(650deg);
     opacity:0;
   }
 }
@@ -404,4 +431,14 @@ footer {
   }
 
   .message { font-size:15px; }
+
+  .fall {
+    font-size:21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fall {
+    animation-duration: 18s !important;
+  }
 }
